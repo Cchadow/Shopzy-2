@@ -62,7 +62,7 @@ object ShopzyNotificationHelper {
           if (!settings.soundEnabled) append(" (Muted)")
         }
         val channel = NotificationChannel(channelId, channelName, importance).apply {
-          description = "Live updates and notifications from Shopzy Haiti"
+          description = "Live updates and notifications from Shopzy"
           enableLights(true)
           lightColor = settings.accent.argb
           enableVibration(settings.vibrationEnabled)

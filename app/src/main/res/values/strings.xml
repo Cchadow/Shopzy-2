@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Shopzy Haiti</string>
+    <string name="app_name">Shopzy</string>
     <string name="splash_title">Shopzy</string>
     <string name="offline_title">Vous n\'êtes pas connecté à internet 😪</string>
     <string name="offline_desc">Vérifiez votre connexion Wi-Fi ou vos données mobiles puis réessayez.</string>
@@ -19,7 +19,7 @@
     <string name="notification_enable_action">Allow</string>
     <string name="notification_open_os_settings">System settings</string>
     <string name="notification_master_toggle">Receive Website Notifications</string>
-    <string name="notification_master_desc">Bridge live alerts sent from Shopzy Haiti</string>
+    <string name="notification_master_desc">Bridge live alerts sent from Shopzy</string>
     <string name="notification_sound_toggle">Notification Sound</string>
     <string name="notification_sound_desc">Play an alert tone for incoming updates</string>
     <string name="notification_vibration_toggle">Vibration</string>
@@ -31,6 +31,6 @@
     <string name="notification_accent_label">Alert Accent Color</string>
     <string name="notification_test_button">Send Test Notification</string>
     <string name="notification_customize_action">Customize</string>
-    <string name="notification_test_title">Welcome to Shopzy Haiti</string>
+    <string name="notification_test_title">Welcome to Shopzy</string>
     <string name="notification_test_body">Push notifications are connected and customized with your selected style.</string>
 </resources>

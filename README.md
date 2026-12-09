@@ -1,4 +1,4 @@
-# Shopzy Haiti Android App
+# Shopzy Android App
 
 Android WebView application for **https://shopzyhaiti.lovable.app** featuring:
 - 4-second black & orange **Shopzy** splash screen
@@ -25,8 +25,8 @@ Android WebView application for **https://shopzyhaiti.lovable.app** featuring:
 
 1. In Google AI Studio (turn on **Desktop site** in Chrome `⋮` if on a phone so the top-right buttons appear), open the **Settings gear (`⚙`)** or **GitHub** menu and select **Push to GitHub**.
 2. Choose **Create new repository** inside AI Studio (avoid targeting a repo that already has an initial `README` commit) and push.
-3. Open that new GitHub repository's **Actions** tab and wait ~2–3 minutes for **Build Shopzy Haiti APK** to turn green.
-4. Open **Releases** (`latest-apk`) on your GitHub repo and tap **`Shopzy-Haiti.apk`** to download straight to your phone.
+3. Open that new GitHub repository's **Actions** tab and wait ~2–3 minutes for **Build Shopzy APK** to turn green.
+4. Open **Releases** (`latest-apk`) on your GitHub repo and tap **`Shopzy.apk`** to download straight to your phone.
 
 ---
 
@@ -44,3 +44,20 @@ Android WebView application for **https://shopzyhaiti.lovable.app** featuring:
 1. Tap the downloaded `.apk` file in your phone's **Files** app.
 2. If prompted, enable **Allow from this source** for your browser or Files app.
 3. Tap **Install** *(if Google Play Protect shows a notice for a sideloaded debug APK, tap **More details → Install anyway**)*.
+
+---
+
+## How to Get the `.aab` File for Google Play Store
+
+Google Play Console requires a **signed release Android App Bundle (`.aab`)** built with your private upload key (alias `upload`):
+
+1. **Direct via Google AI Studio (Easiest):**
+   - Open the **Settings gear (`⚙`)** menu in Google AI Studio and select **Generate AAB** / **Build AAB** (or export your bundle via the build menu).
+2. **Via GitHub Actions (`Build Shopzy Play Store AAB`):**
+   - In your GitHub repo **Settings → Secrets and variables → Actions**, add:
+     - `UPLOAD_KEYSTORE_BASE64` (base64 of your `.jks` upload keystore with alias `upload`)
+     - `STORE_PASSWORD`
+     - `KEY_PASSWORD`
+   - Go to **Actions → Build Shopzy Play Store AAB → Run workflow**, then download **`Shopzy-AAB`** (`Shopzy-release.aab`).
+3. **Via Android Studio (Computer):**
+   - Click **Build → Generate Signed App Bundle / APK → Android App Bundle**, select or create your upload keystore (`upload`), and choose **release**.

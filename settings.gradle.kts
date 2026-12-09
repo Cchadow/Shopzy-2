@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Shopzy Haiti"
+rootProject.name = "Shopzy"
 
 include(":app")

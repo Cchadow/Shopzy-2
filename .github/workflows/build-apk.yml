@@ -1,4 +1,4 @@
-name: Build Shopzy Haiti APK
+name: Build Shopzy APK
 
 on:
   push:
@@ -60,13 +60,13 @@ jobs:
         run: gradle :app:assembleDebug --no-daemon --stacktrace
 
       - name: Prepare APK file
-        run: cp app/build/outputs/apk/debug/app-debug.apk Shopzy-Haiti.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk Shopzy.apk
 
       - name: Upload APK as Workflow Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: Shopzy-Haiti-APK
-          path: Shopzy-Haiti.apk
+          name: Shopzy-APK
+          path: Shopzy.apk
           retention-days: 30
 
       - name: Publish Direct Download Release
@@ -75,11 +75,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view latest-apk --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload latest-apk Shopzy-Haiti.apk --repo "${{ github.repository }}" --clobber
+            gh release upload latest-apk Shopzy.apk --repo "${{ github.repository }}" --clobber
           else
-            gh release create latest-apk Shopzy-Haiti.apk \
+            gh release create latest-apk Shopzy.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
-              --title "Shopzy Haiti APK" \
-              --notes "Latest installable Android APK for Shopzy Haiti (no Google Play Console account required)."
+              --title "Shopzy APK" \
+              --notes "Latest installable Android APK for Shopzy (no Google Play Console account required)."
           fi
